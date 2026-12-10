@@ -1,0 +1,24 @@
+name: refresh-starlink-tle
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: tle
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Starlink TLE (CelesTrak allows one download per 2 hours)
+        run: |
+          curl -fsS -m 120 -A "starlink-aim-pages (github actions)" "https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=tle" -o new.tle
+          test "$(wc -c < new.tle)" -gt 500000
+          mv new.tle starlink.tle
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add starlink.tle
+          git diff --cached --quiet || (git commit -m "Update Starlink TLE" && git pull --rebase -q && git push -q)
