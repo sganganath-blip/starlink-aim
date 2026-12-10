@@ -199,7 +199,7 @@ function showPlace(){
   let vd,cls;
   if(keep>=.7&&mn>=5){vd="Mange satellitter i synsfeltet";cls="g"}else if(keep>=.4&&mn>=2){vd="Færre satellitter i synsfeltet";cls="y"}else{vd="Få satellitter i synsfeltet";cls="r"}
   let h=`<div class="vd ${cls}">${vd}</div>`;
-  h+=`<div style="margin:4px 0">Skålen kan bruge <b>${(keep*100).toFixed(0)}%</b> af de satellit-passager, der er over ${MINEL}° højde. Gennemsnit <b>${avg.toFixed(0)}</b> i synsfeltet, færrest <b>${mn}</b>${zero?`, <span class="warn">${zero} af ${STEPS} tidspunkter uden nogen</span>`:""}.</div>`;
+  h+=`<div class="${zero?"warn":""}" style="margin:4px 0;font-weight:700">Mindst ${mn} satellitter i synsfeltet på noget tidspunkt (gennemsnit ${avg.toFixed(0)}). Tidspunkter uden nogen: ${zero} af ${STEPS}.</div><div style="margin:4px 0;color:var(--mut)">Andel af døgnets satellit-passager i synsfeltet: ${(keep*100).toFixed(0)}% – ikke tilgængelighed.</div>`;
   h+=g;
   h+=`<div style="text-align:center;color:var(--mut);font-size:11.5px">Himlen set nedefra (midten = lige op). Blå = hvor satellitterne er i døgnet (mørk = sjældent, kraftig = ofte). Rød = blokeret af forhindring. Mørk = uden for skålens synsfelt. Stiplet ring = ${MINEL}° højde.</div>`;
   h+=`<div style="margin-top:6px"><b>Hold frit:</b> ${busy.length?busy.map(([i,v])=>`${SECD[i]} (${(v*100).toFixed(0)}%)`).join(", "):"ingen retning dominerer"}${lost.length?`<br><span class="warn">Pas på: ${lost.map(([i])=>SECD[i]).join(", ")} er delvist blokeret eller uden for skålens synsfelt.</span>`:""}</div>`;
